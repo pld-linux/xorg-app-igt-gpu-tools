@@ -2,12 +2,12 @@
 Summary:	Tools for Intel DRM driver
 Summary(pl.UTF-8):	Narzędzia do sterownika Intel DRM
 Name:		xorg-app-igt-gpu-tools
-Version:	2.6
+Version:	2.7
 Release:	1
 License:	MIT
 Group:		X11/Applications
 Source0:	https://xorg.freedesktop.org/archive/individual/app/igt-gpu-tools-%{version}.tar.xz
-# Source0-md5:	58d7fd4792da220c270c5106202a4492
+# Source0-md5:	1224e3603c2f873443857604e5c1cd55
 Patch0:		igt-gpu-tools-link.patch
 URL:		http://intellinuxgraphics.org/
 BuildRequires:	alsa-lib-devel
@@ -30,6 +30,7 @@ BuildRequires:	gtk-doc >= 1.14
 BuildRequires:	json-c-devel
 BuildRequires:	kmod-devel
 BuildRequires:	libdrm-devel >= 2.4.92
+BuildRequires:	libnl3-devel >= 3.0
 BuildRequires:	liboping-devel
 BuildRequires:	libunwind-devel
 BuildRequires:	meson >= 0.52.1
@@ -53,10 +54,11 @@ BuildRequires:	xorg-proto-dri2proto-devel >= 2.6
 BuildRequires:	xorg-util-util-macros >= 1.16
 BuildRequires:	xz
 BuildRequires:	zlib-devel
-Requires:	cairo >= 1.17.2
-Requires:	libdrm >= 2.4.92
-Requires:	xorg-lib-libXrandr >= 1.3
-Requires:	xorg-lib-libpciaccess >= 0.10
+BuildRequires:	zstd-devel
+Requires:	cairo%{?_isa} >= 1.17.2
+Requires:	libdrm%{?_isa} >= 2.4.92
+Requires:	xorg-lib-libXrandr%{?_isa} >= 1.3
+Requires:	xorg-lib-libpciaccess%{?_isa} >= 0.10
 Obsoletes:	xorg-app-intel-gpu-tools < 1.23
 # libunwind is required
 ExclusiveArch:	%{ix86} %{x8664} x32 %{arm} aarch64 hppa ia64 mips ppc ppc64 sh tilegx
@@ -79,8 +81,8 @@ sterownika Intel DRM.
 Summary:	Header files for i915 perf library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki i915 perf
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libdrm-devel >= 2.4.92
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libdrm-devel%{?_isa} >= 2.4.92
 
 %description devel
 Header files for i915 perf library.

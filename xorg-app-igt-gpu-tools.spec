@@ -3,7 +3,7 @@ Summary:	Tools for Intel DRM driver
 Summary(pl.UTF-8):	Narzędzia do sterownika Intel DRM
 Name:		xorg-app-igt-gpu-tools
 Version:	2.7
-Release:	1
+Release:	2
 License:	MIT
 Group:		X11/Applications
 Source0:	https://xorg.freedesktop.org/archive/individual/app/igt-gpu-tools-%{version}.tar.xz
@@ -30,7 +30,7 @@ BuildRequires:	gtk-doc >= 1.14
 BuildRequires:	json-c-devel
 BuildRequires:	kmod-devel
 BuildRequires:	libdrm-devel >= 2.4.92
-BuildRequires:	libnl3-devel >= 3.0
+BuildRequires:	libnl-devel >= 3.0
 BuildRequires:	liboping-devel
 BuildRequires:	libunwind-devel
 BuildRequires:	meson >= 0.52.1
